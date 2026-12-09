@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haat</title>
+  <meta name="description" content="Haat is a catalogue of household goods, priced in rupees.">
+  <meta name="theme-color" content="#1B1714">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/haat.css">
+</head>
+<body data-base="">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="wordmark" href="#/">Haat</a>
+      <form class="search" role="search" id="search-form">
+        <label for="q">Search</label>
+        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search">
+      </form>
+      <nav class="tools" aria-label="Lists">
+        <a href="#/wishlist" id="wish-link">Wishlist <span id="wish-count">0</span></a>
+        <button type="button" id="cart-open" aria-expanded="false" aria-controls="cart-drawer">Cart <span id="cart-count">0</span></button>
+      </nav>
+    </div>
+    <nav class="cat-nav wrap" aria-label="Categories">
+      <ul id="cat-nav"></ul>
+    </nav>
+  </header>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <main id="content">
+    <div id="view-home">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>Haat</h1>
+            <p>A catalogue of household goods.</p>
+          </div>
+          <div class="hero-collage" aria-hidden="true">
+            <div class="shot shot-a">
+              <img src="assets/products/ceramics-cups.jpg" alt="" width="800" height="1000" decoding="async" fetchpriority="low">
+            </div>
+            <div class="shot shot-b">
+              <img src="assets/products/textiles-linen.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async">
+            </div>
+            <div class="shot shot-c">
+              <img src="assets/products/pantry-tea.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap spread">
+        <form class="filters" id="filter-form" aria-label="Filter the catalogue">
+          <fieldset>
+            <legend>Category</legend>
+            <div class="checks" id="cat-filters"></div>
+          </fieldset>
+          <div class="price-row">
+            <label class="field">
+              <span>Minimum (₹)</span>
+              <input id="min" name="min" type="number" inputmode="numeric" min="0" step="1">
+            </label>
+            <label class="field">
+              <span>Maximum (₹)</span>
+              <input id="max" name="max" type="number" inputmode="numeric" min="0" step="1">
+            </label>
+          </div>
+          <label class="field">
+            <span>Sort</span>
+            <select id="sort" name="sort">
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="rating">Rating</option>
+            </select>
+          </label>
+          <button type="button" class="btn ghost" id="clear-filters">Clear filters</button>
+        </form>
+
+        <div class="catalogue">
+          <section id="arrivals" class="reveal" aria-labelledby="arrivals-heading"></section>
+          <section class="reveal" aria-labelledby="grid-heading">
+            <div class="section-head">
+              <h2 id="grid-heading">Catalogue</h2>
+            </div>
+            <p class="result-meta" id="result-meta" aria-live="polite"></p>
+            <div class="product-grid" id="grid"></div>
+          </section>
+        </div>
+
+        <div class="rail-extra">
+          <section class="rail-block reveal" id="deal" aria-labelledby="deal-heading"></section>
+          <section class="rail-block reveal" id="top-rated" aria-labelledby="rated-heading"></section>
+          <section class="rail-block reveal" id="trending" aria-labelledby="trending-heading"></section>
+        </div>
+      </div>
+
+      <section class="pull reveal" aria-label="Customer note">
+        <div class="wrap">
+        <blockquote>
+          <p>The stool arrived with the seat sanded even, and the legs were square to the floor without a wedge.</p>
+        </blockquote>
+        <p class="attr">Arun Deshpande, Mysuru</p>
+        </div>
+      </section>
+
+      <section class="journal wrap reveal" id="journal" aria-labelledby="journal-heading">
+        <div class="section-head">
+          <h2 id="journal-heading">Journal</h2>
+          <span>03</span>
+        </div>
+        <div class="journal-grid">
+          <article>
+            <p class="meta">4 Nov 2026</p>
+            <h3><a href="#/journal/linen">The stripe after washing</a></h3>
+            <p>The linen pillowcases are measured after the first wash, not on the loom.</p>
+          </article>
+          <article>
+            <p class="meta">18 Oct 2026</p>
+            <h3><a href="#/journal/cups">The foot is left bare</a></h3>
+            <p>Why the speckled cups have an unglazed ring, and what they hold.</p>
+          </article>
+          <article>
+            <p class="meta">2 Sep 2026</p>
+            <h3><a href="#/journal/oil">Keep the cruet out of the sun</a></h3>
+            <p>A short note on the olive oil: the bottle, the cork, and the olives that are not inside it.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div id="view-sub" class="wrap sub" hidden></div>
+  </main>
+
+  <footer class="site-footer footer" id="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Haat</h2>
+        <p>Household goods, sold by the piece. Prices in rupees.</p>
+        <p class="note">Set in Newsreader and IBM Plex Mono. Photographs are from Unsplash and are credited in the README. GST at checkout is a flat demonstration rate of 18%.</p>
+      </div>
+      <div>
+        <h2>Journal</h2>
+        <ul>
+          <li><a href="#/journal/linen">The stripe after washing</a></li>
+          <li><a href="#/journal/cups">The foot is left bare</a></li>
+          <li><a href="#/journal/oil">Keep the cruet out of the sun</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ledger</h2>
+        <ul>
+          <li><a href="#/wishlist">Wishlist</a></li>
+          <li><a href="#/checkout">Checkout</a></li>
+          <li><a href="admin/index.html">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <div id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="cart-title">Cart</h2>
+      <button type="button" class="btn ghost" id="cart-close">Close</button>
+    </div>
+    <div id="cart-body"></div>
+  </div>
+  <p id="live" class="live" aria-live="polite"></p>
+
+  <template id="article-linen" data-title="The stripe after washing">
+      <p class="meta">4 Nov 2026</p>
+      <h1>The stripe after washing</h1>
+      <p>The striped linen pillowcases are woven as a length of cloth and cut so the stripe runs across the pillow, not down it. The flax is wet-spun. The first wash pulls the length in by about four centimetres and almost nothing across the width.</p>
+      <p>We list the size after that wash: 50 by 75 cm. A case measured on the loom will look longer in the parcel and shorter on the bed, and the listing would be wrong either way if we did not say which measurement it is.</p>
+      <p>The rust cushion in the photograph is from another batch and is not part of the pair. The cloth is not dyed a second time. The brown is the stripe as it left the loom.</p>
+  </template>
+  <template id="article-cups" data-title="The foot is left bare">
+      <p class="meta">18 Oct 2026</p>
+      <h1>The foot is left bare</h1>
+      <p>The speckled cups are thrown, trimmed, and fired twice. The pale band at the foot is the clay itself. Glaze on the foot would melt onto the kiln shelf, so it is wiped off before the second firing.</p>
+      <p>Each cup holds about 180 ml, which is a small tea, not a mug of coffee. They are not a matched four. One in the usual set is the white cup from the same clay, glazed all over except the foot. The rims dip. That is thrown into the price, not filed off.</p>
+  </template>
+  <template id="article-oil" data-title="Keep the cruet out of the sun">
+      <p class="meta">2 Sep 2026</p>
+      <h1>Keep the cruet out of the sun</h1>
+      <p>The olive oil is 500 ml in a glass cruet with a cork, not a pour spout. Light is the thing that spoils it. A shelf away from the window is enough. Once the cork has been out, use the bottle within a few months.</p>
+      <p>The olives in the photograph are from the same pressing. They are not packed in the bottle and they are not a second item in the order. If you want the fruit, it is not in this catalogue.</p>
+  </template>
+
+  <noscript>
+    <p class="wrap note">Haat needs JavaScript to load the catalogue, the cart and checkout.</p>
+  </noscript>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

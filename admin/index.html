@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Haat</title>
+  <meta name="description" content="Demo admin for the Haat catalogue. Sign-in is checked in the browser only.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B1714">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/haat.css">
+</head>
+<body class="admin" data-base="../">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="admin-header" id="admin-header" hidden>
+    <div class="wrap header-bar">
+      <a class="wordmark" href="../index.html">Haat</a>
+      <p class="meta">Admin</p>
+      <button type="button" class="btn ghost" id="sign-out">Sign out</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="gate" class="wrap login">
+      <p class="back"><a href="../index.html">Haat</a></p>
+      <h1>Admin</h1>
+      <p class="note">Demo sign-in only. Username admin, password haat2026. The password is checked in this browser against a hash and is not an account. Anyone can read it. Do not use this on a real shop.</p>
+      <form id="login-form" class="stack">
+        <div class="field wide">
+          <label for="user"><span>Username</span></label>
+          <input id="user" name="username" autocomplete="username" required>
+        </div>
+        <div class="field wide">
+          <label for="pass"><span>Password</span></label>
+          <input id="pass" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
+    </div>
+
+    <div id="shell" class="wrap admin-layout" hidden>
+      <nav class="admin-nav" aria-label="Admin">
+        <ul>
+          <li><a href="#/" data-route="">Overview</a></li>
+          <li><a href="#/products" data-route="products">Products</a></li>
+          <li><a href="#/orders" data-route="orders">Orders</a></li>
+          <li><a href="#/categories" data-route="categories">Categories</a></li>
+          <li><a href="#/data" data-route="data">Data</a></li>
+        </ul>
+      </nav>
+      <div id="admin-main" class="admin-main"></div>
+    </div>
+  </main>
+
+  <p id="live" class="live" aria-live="polite"></p>
+  <noscript>
+    <p class="wrap note">The admin needs JavaScript. It stores the catalogue in this browser.</p>
+  </noscript>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
