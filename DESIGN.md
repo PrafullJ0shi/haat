@@ -1,79 +1,74 @@
 # Haat design system
 
-Haat is a print catalogue, set like a magazine inventory. Rules, columns and type do the work. Decoration does not.
+Haat is a printed market list that has been allowed to use colour. The page is still a catalogue: columns, rules and type do the organising. Colour marks the structure.
 
 ## Colour
 
-One accent. Everything else is paper, ink, or a hairline.
+Four working colours, plus paper. They are defined as custom properties and used with a job each.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--paper` | `#F3F0E8` | Page background |
-| `--paper-2` | `#E7E2D6` | Empty image wells, alternating table rows |
-| `--ink` | `#1C1915` | Text, rules that are structural (header, totals) |
-| `--muted` | `#5E584E` | Secondary text. 6.2:1 on paper |
-| `--rule` | `#CFC8BA` | Hairline dividers. Never used as text |
-| `--accent` | `#8F2D22` | Prices, current nav, errors, focus, chart bars, the deal clock |
+| `--ink` | `#1B1714` | Text, the header rule, filled buttons on the admin bar |
+| `--saffron` | `#E7B23A` | Marker behind the wordmark, ticker rule, offset blocks, focus ring |
+| `--terracotta` | `#9C341C` | Prices, current navigation, errors, the deal clock |
+| `--teal` | `#0E5C56` | Primary buttons, chart bars, the second offset block |
+| `--clay` | `#C45C26` | Large colour blocks only. Not for small text |
+| `--paper` | `#F7F1E6` | Page |
+| `--paper-2` | `#EFE4D2` | Empty image wells |
+| `--muted` | `#5A5146` | Secondary text. 6.9:1 on paper |
 
-`--accent` on `--paper` is 7.2:1. Paper text on an accent fill is the same ratio. No second hue, no tint scale, no gradients, no glows, no drop shadows.
+Ink on paper is 15.8:1. Terracotta on paper is 6.4:1. Teal on paper is 7.0:1. Saffron is a fill: ink on saffron is 9.2:1, so small type never sits on saffron in the saffron colour itself.
+
+A soft mesh of these three hues is allowed behind the hero. It is radial and low-contrast, not a rainbow wash. No glass, no blur, no emoji.
 
 ## Type
 
-Two families. No others.
+Two families.
 
-1. **Newsreader** — names, titles, body, the pull quote. Optical serif, used at its natural weights 400, 500 and 600. Italics only for the pull quote.
-2. **IBM Plex Mono** — prices, navigation, labels, tables, the clock, order ids, meta. Weights 400 and 500.
+1. **Fraunces** — headings, the hero, the pull quote, the ticker. Optical size left on auto. Weights 560 and 700.
+2. **Figtree** — body, navigation, forms, tables, prices. Weights 400 and 600.
 
-Fallback if a file fails to load: `"Iowan Old Style", Palatino, Georgia` for the serif, and `ui-monospace, "Courier New", monospace` for the mono. Those are fallbacks, not alternate designs.
+Fallbacks: `"Iowan Old Style", Palatino, Georgia` for Fraunces, and `"Avenir Next", "Segoe UI", sans-serif` for Figtree.
 
 ### Type scale
 
-Fixed. Do not insert sizes between these steps.
-
 | Token | Size | Line height | Use |
 | --- | --- | --- | --- |
-| `--text-xs` | 12px | 1.4 | Mono labels, table headers, chart axis |
+| `--text-xs` | 12px | 1.4 | Labels, table headers, chart axis |
 | `--text-sm` | 14px | 1.45 | UI, table cells, meta |
 | `--text-md` | 16px | 1.5 | Body |
 | `--text-lg` | 20px | 1.35 | Product names |
 | `--text-xl` | 28px | 1.2 | Section headings |
-| `--text-2xl` | 40px | 1.15 | View titles (checkout, product, admin) |
-| `--text-3xl` | 72px | 1.0 | The word "Haat" on the home page only |
+| `--text-2xl` | 40px | 1.15 | View titles |
+| `--text-3xl` | 72px | 0.95 | The word "Haat" on the home page only |
 
-The home hero is that word plus one line of body text. No kicker, no eyebrow, no second sentence.
+The hero is that word and one line: "A catalogue of household goods." No kicker and no second sentence. The collage beside it is pictures, not more copy.
 
 ## Spacing
 
-Base unit 4px. Use only these steps.
-
-| Token | px |
-| --- | --- |
-| `--space-1` | 4 |
-| `--space-2` | 8 |
-| `--space-3` | 12 |
-| `--space-4` | 16 |
-| `--space-5` | 24 |
-| `--space-6` | 32 |
-| `--space-7` | 48 |
-| `--space-8` | 64 |
-| `--space-9` | 96 |
+Base unit 4px. Steps: 4, 8, 12, 16, 24, 32, 48, 64, 96.
 
 ## Grid
 
-- Page width: `1120px`, centred.
-- Outer margin: 24px, reduced only by the viewport when it is narrower than the page.
-- Columns: 12.
-- Column gap: 24px.
-- Row gap between stacked regions: 48px.
-
-The shop spread places filters in columns 1–4, the catalogue in columns 5–12, and the deal, top-rated and trending lists back in columns 1–4 under the filters. Below 800px everything is one column, in this order: filters, catalogue, deal and lists.
-
-Corners are square. Borders are 1px solid `--rule` or `--ink`. Focus is a 2px `--accent` outline, offset by 3px, on every interactive control.
-
-## Images
-
-Product photographs share one treatment: 4:5 crop, 800×1000, JPEG, a 1px `--rule` frame, and no overlay. The same frame is used in the grid, the deal and the product view.
+Page width 1120px. Twelve columns. Column gap 24px. Below 800px the shop is one column: filters, catalogue, then the deal and the lists.
 
 ## Motion
 
-No entrance animation. The deal clock updates its text in place. `prefers-reduced-motion` removes any remaining transition.
+Motion is transform and opacity only.
+
+- Product cards lift and the photograph zooms.
+- Links draw an underline.
+- Sections fade in through an intersection observer.
+- A ticker runs under the header.
+- The cart drawer slides.
+- The sticky header tightens after a short scroll.
+- Buttons shift up by 2px on hover.
+- `prefers-reduced-motion` removes transitions, the ticker, the hero drift and the reveal.
+
+## Focus
+
+A custom ring: 2px saffron outline, 3px offset, with a teal outer line. It is not removed.
+
+## Admin
+
+Same type, paper and palette. Fewer motions: no ticker, no card lift, no hero collage. Teal for actions and the chart. Saffron is only the header rule.
